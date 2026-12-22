@@ -1,7 +1,7 @@
 {
   "name": "calorie-supply-by-country",
   "title": "Calorie and Protein Supply by Country since 1961",
-  "description": "China now has more protein in its food supply per person than the US: 131 grams a day against 124. In 1961, a famine year, it had 39. Calories, protein and fat available per person per day by country, with calories from each food group.",
+  "description": "China has caught up with the US on protein: its food supply has 131 grams a day per person, against 124. In 1961, the last year of a famine, it had 39. Calories, protein and fat available per person per day by country, with calories from each food group.",
   "keywords": [
     "calorie supply by country",
     "calorie intake by country",
@@ -326,8 +326,8 @@
   "views": [
     {
       "name": "protein-china-us",
-      "title": "China passed the US in protein per person in 2021 and had 131 grams a day in 2024",
-      "description": "Protein in the food available per person per day in mainland China and the United States. The step in 2010 is FAO's change of method; China's lead since 2021 is within the new figures.",
+      "title": "China has caught up with the US on protein in the food supply",
+      "description": "Protein in the food available per person per day in mainland China and the United States. The step in 2010 is FAO's change of method, which raised China's figure more than the US's.",
       "resources": [
         "food-supply"
       ],
