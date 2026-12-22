@@ -1,0 +1,1421 @@
+{
+  "name": "calorie-supply-by-country",
+  "title": "Calorie and Protein Supply by Country since 1961",
+  "description": "China now has more protein in its food per person than the US: 131 grams a day against 124. In 1961, a famine year, it had 39. Calories, protein and fat available per person per day by country, with calories from each food group.",
+  "keywords": [
+    "calorie supply by country",
+    "calorie intake by country",
+    "protein consumption by country",
+    "calories per capita per day",
+    "food supply per capita",
+    "FAO food balance sheets",
+    "fat supply per person",
+    "meat calories by country",
+    "China protein vs US"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0, with FAO's additional database terms of use",
+      "path": "https://www.fao.org/contact-us/terms/db-terms-of-use/en"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FAO, FAOSTAT: Food Balances (2010-), bulk download",
+      "path": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data.zip"
+    },
+    {
+      "title": "FAO, FAOSTAT: Food Balances (-2013, old methodology and population), bulk download",
+      "path": "https://bulks-faostat.fao.org/production/FoodBalanceSheetsHistoric_E_All_Data.zip"
+    },
+    {
+      "title": "FAOSTAT: Food Balances page",
+      "path": "https://www.fao.org/faostat/en/#data/FBS"
+    }
+  ],
+  "status": "monitored",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 550,
+    "gate": {
+      "resources": {
+        "food-supply": {
+          "key": [
+            "area_code",
+            "series",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.02
+        },
+        "calories-by-food-group": {
+          "key": [
+            "area_code",
+            "series",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.02
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "food-supply",
+      "path": "data/food-supply.csv",
+      "title": "Calories, protein and fat available per person per day, by country and year since 1961",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "area_code",
+          "series",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Country, region or group, as FAO names it."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 three-letter country code. Blank for regions, for former countries and for FAO's China total."
+          },
+          {
+            "name": "area_code",
+            "type": "integer",
+            "description": "FAO's code for the area."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "country (including territories such as Hong Kong), former country (such as the USSR), or region (world, continents, income and trade groups, and FAO's China total, which adds mainland China, Hong Kong, Macao and Taiwan).",
+            "constraints": {
+              "enum": [
+                "country",
+                "former country",
+                "region"
+              ]
+            }
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "historic is FAO's old method, 1961 to 2013; current is the method used from 2010. They overlap in 2010 to 2013 and do not join up.",
+            "constraints": {
+              "enum": [
+                "historic",
+                "current"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "calories",
+            "type": "number",
+            "description": "Food energy available per person per day, in kilocalories (what food labels call calories)."
+          },
+          {
+            "name": "protein_g",
+            "type": "number",
+            "description": "Protein available per person per day, in grams."
+          },
+          {
+            "name": "fat_g",
+            "type": "number",
+            "description": "Fat available per person per day, in grams."
+          },
+          {
+            "name": "animal_protein_g",
+            "type": "number",
+            "description": "Protein from meat, fish, milk, eggs and other animal products available per person per day, in grams. Part of protein_g."
+          }
+        ]
+      }
+    },
+    {
+      "name": "calories-by-food-group",
+      "path": "data/calories-by-food-group.csv",
+      "title": "Calories available per person per day from each food group, by country and year since 1961",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "area_code",
+          "series",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Country, region or group, as FAO names it."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 three-letter country code. Blank for regions, for former countries and for FAO's China total."
+          },
+          {
+            "name": "area_code",
+            "type": "integer",
+            "description": "FAO's code for the area."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "country (including territories such as Hong Kong), former country (such as the USSR), or region (world, continents, income and trade groups, and FAO's China total, which adds mainland China, Hong Kong, Macao and Taiwan).",
+            "constraints": {
+              "enum": [
+                "country",
+                "former country",
+                "region"
+              ]
+            }
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "historic is FAO's old method, 1961 to 2013; current is the method used from 2010. They overlap in 2010 to 2013 and do not join up.",
+            "constraints": {
+              "enum": [
+                "historic",
+                "current"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "cereals",
+            "type": "number",
+            "description": "Calories per person per day from wheat, rice, maize and other cereals, not counting beer."
+          },
+          {
+            "name": "starchy_roots",
+            "type": "number",
+            "description": "Calories per person per day from potatoes, cassava, yams and other roots."
+          },
+          {
+            "name": "sugar_crops",
+            "type": "number",
+            "description": "Calories per person per day from sugar cane and beet eaten as they are."
+          },
+          {
+            "name": "sugar_and_sweeteners",
+            "type": "number",
+            "description": "Calories per person per day from sugar, honey and other sweeteners."
+          },
+          {
+            "name": "pulses",
+            "type": "number",
+            "description": "Calories per person per day from beans, peas, lentils and other pulses."
+          },
+          {
+            "name": "tree_nuts",
+            "type": "number",
+            "description": "Calories per person per day from tree nuts."
+          },
+          {
+            "name": "oilcrops",
+            "type": "number",
+            "description": "Calories per person per day from soybeans, groundnuts, coconuts, olives and other oil crops eaten as food."
+          },
+          {
+            "name": "vegetable_oils",
+            "type": "number",
+            "description": "Calories per person per day from vegetable oils."
+          },
+          {
+            "name": "vegetables",
+            "type": "number",
+            "description": "Calories per person per day from vegetables."
+          },
+          {
+            "name": "fruits",
+            "type": "number",
+            "description": "Calories per person per day from fruit, not counting wine."
+          },
+          {
+            "name": "stimulants",
+            "type": "number",
+            "description": "Calories per person per day from coffee, tea and cocoa."
+          },
+          {
+            "name": "spices",
+            "type": "number",
+            "description": "Calories per person per day from spices."
+          },
+          {
+            "name": "alcoholic_drinks",
+            "type": "number",
+            "description": "Calories per person per day from beer, wine and spirits."
+          },
+          {
+            "name": "meat",
+            "type": "number",
+            "description": "Calories per person per day from meat, not counting offal."
+          },
+          {
+            "name": "offal",
+            "type": "number",
+            "description": "Calories per person per day from offal."
+          },
+          {
+            "name": "animal_fats",
+            "type": "number",
+            "description": "Calories per person per day from butter, cream, lard and other animal fats."
+          },
+          {
+            "name": "eggs",
+            "type": "number",
+            "description": "Calories per person per day from eggs."
+          },
+          {
+            "name": "milk",
+            "type": "number",
+            "description": "Calories per person per day from milk and dairy products, not counting butter."
+          },
+          {
+            "name": "fish_and_seafood",
+            "type": "number",
+            "description": "Calories per person per day from fish and seafood."
+          },
+          {
+            "name": "other_aquatic_products",
+            "type": "number",
+            "description": "Calories per person per day from seaweed and other aquatic products."
+          },
+          {
+            "name": "miscellaneous",
+            "type": "number",
+            "description": "Calories per person per day from infant food and other items."
+          },
+          {
+            "name": "plant_total",
+            "type": "number",
+            "description": "Calories per person per day from all plant products."
+          },
+          {
+            "name": "animal_total",
+            "type": "number",
+            "description": "Calories per person per day from all animal products."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "Calories per person per day from all food. The same as calories in food-supply.csv."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "protein-china-us",
+      "title": "China passed the US in protein per person in 2021 and had 131 grams a day in 2024",
+      "description": "Protein in the food available per person per day in mainland China and the United States. The step in 2010 is FAO's change of method; China's lead since 2021 is within the new figures.",
+      "resources": [
+        "food-supply"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.area_code)",
+            "as": "code"
+          },
+          {
+            "filter": {
+              "field": "code",
+              "oneOf": [
+                41,
+                231
+              ]
+            }
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.protein_g)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.code == 41 ? 'China' : datum.code == 231 ? 'United States' : ''",
+            "as": "country"
+          },
+          {
+            "calculate": "datum.series == 'historic' ? 'Old method (to 2013)' : 'New method (from 2010)'",
+            "as": "method"
+          },
+          {
+            "filter": "datum.series == 'current' || datum.yr <= 2010"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'current'"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "start"
+                  }
+                ]
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#c4c9d1",
+              "strokeDash": [
+                4,
+                4
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "start",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'current'"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "start"
+                  }
+                ]
+              },
+              {
+                "calculate": "['FAO changed its', 'method in 2010']",
+                "as": "note"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "baseline": "bottom",
+              "dx": -6,
+              "dy": -24,
+              "color": "#6b7280",
+              "fontSize": 12,
+              "lineHeight": 15
+            },
+            "encoding": {
+              "x": {
+                "field": "start",
+                "type": "quantitative"
+              },
+              "y": {
+                "datum": 0
+              },
+              "text": {
+                "field": "note"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Protein per person per day (grams)",
+                  "format": ".0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    150
+                  ]
+                }
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "detail": {
+                "field": "series"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Protein per person per day (grams)",
+                  "format": ".0f"
+                },
+                {
+                  "field": "method",
+                  "title": "FAO method"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "y0"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y0"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ' g'",
+                "as": "label"
+              },
+              {
+                "filter": "!(datum.country == 'China')"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 2,
+              "dy": -10,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Protein per person per day (grams)",
+                  "format": ".0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    150
+                  ]
+                }
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "y0"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y0"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ' g'",
+                "as": "label"
+              },
+              {
+                "filter": "datum.country == 'China'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": 18,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Protein per person per day (grams)",
+                  "format": ".0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    150
+                  ]
+                }
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ' g'",
+                "as": "label"
+              },
+              {
+                "filter": "!(datum.country == 'United States')"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 0,
+              "dy": -10,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Protein per person per day (grams)",
+                  "format": ".0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    150
+                  ]
+                }
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ' g'",
+                "as": "label"
+              },
+              {
+                "filter": "datum.country == 'United States'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 0,
+              "dy": 18,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Protein per person per day (grams)",
+                  "format": ".0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    150
+                  ]
+                }
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United States"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "calories-china-uk-india",
+      "title": "China had 1,400 calories a day per person in 1961 and has 3,500 now, level with the UK",
+      "description": "Calories in the food available per person per day in mainland China, the UK and India. The step in 2010 is FAO's change of method.",
+      "resources": [
+        "food-supply"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.area_code)",
+            "as": "code"
+          },
+          {
+            "filter": {
+              "field": "code",
+              "oneOf": [
+                41,
+                229,
+                100
+              ]
+            }
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.calories)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.code == 41 ? 'China' : datum.code == 229 ? 'United Kingdom' : datum.code == 100 ? 'India' : ''",
+            "as": "country"
+          },
+          {
+            "calculate": "datum.series == 'historic' ? 'Old method (to 2013)' : 'New method (from 2010)'",
+            "as": "method"
+          },
+          {
+            "filter": "datum.series == 'current' || datum.yr <= 2010"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'current'"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "start"
+                  }
+                ]
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#c4c9d1",
+              "strokeDash": [
+                4,
+                4
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "start",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'current'"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "start"
+                  }
+                ]
+              },
+              {
+                "calculate": "['FAO changed its', 'method in 2010']",
+                "as": "note"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "baseline": "bottom",
+              "dx": -6,
+              "dy": -24,
+              "color": "#6b7280",
+              "fontSize": 12,
+              "lineHeight": 15
+            },
+            "encoding": {
+              "x": {
+                "field": "start",
+                "type": "quantitative"
+              },
+              "y": {
+                "datum": 0
+              },
+              "text": {
+                "field": "note"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Calories per person per day",
+                  "format": ",.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    4000
+                  ]
+                }
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United Kingdom",
+                    "India"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              },
+              "detail": {
+                "field": "series"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Calories per person per day",
+                  "format": ",.0f"
+                },
+                {
+                  "field": "method",
+                  "title": "FAO method"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "y0"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y0"
+              },
+              {
+                "calculate": "format(datum.v, ',.0f')",
+                "as": "label"
+              },
+              {
+                "filter": "!(datum.country == 'China')"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 2,
+              "dy": -10,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Calories per person per day",
+                  "format": ",.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    4000
+                  ]
+                }
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United Kingdom",
+                    "India"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "y0"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y0"
+              },
+              {
+                "calculate": "format(datum.v, ',.0f')",
+                "as": "label"
+              },
+              {
+                "filter": "datum.country == 'China'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": 18,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Calories per person per day",
+                  "format": ",.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    4000
+                  ]
+                }
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United Kingdom",
+                    "India"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, ',.0f')",
+                "as": "label"
+              },
+              {
+                "filter": "!(datum.country == 'United Kingdom')"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 0,
+              "dy": -10,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Calories per person per day",
+                  "format": ",.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    4000
+                  ]
+                }
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United Kingdom",
+                    "India"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "y1"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.y1"
+              },
+              {
+                "calculate": "format(datum.v, ',.0f')",
+                "as": "label"
+              },
+              {
+                "filter": "datum.country == 'United Kingdom'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": 0,
+              "dy": 18,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1961,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Calories per person per day",
+                  "format": ",.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    4000
+                  ]
+                }
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "China",
+                    "United Kingdom",
+                    "India"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "stroke",
+                  "symbolStrokeWidth": 3
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
